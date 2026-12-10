@@ -2,11 +2,24 @@
   "required": true,
   "package": "com.raiiiden.taczmagazines.mixin",
   "compatibilityLevel": "JAVA_17",
-  "refmap": "mixins.taczmagazines.refmap.json",
+  "refmap": "taczmagazines.refmap.json",
   "mixins": [
-    "MixinAbstractGunItem"
+    "MixinAbstractGunItem",
+    "MixinAmmoBoxItem",
+    "MixinAttachmentDataUtils",
+    "MixinLivingEntity",
+    "MixinModernKineticGunItem",
+    "MixinModernKineticGunScriptAPI"
   ],
-  "client": [],
+  "client": [
+    "MixinReloadKey",
+    "MixinGunSmithTableScreen",
+    "MixinGunHudOverlay",
+    "MixinClientGunTooltip",
+    "MixinGunAnimationStateContext",
+    "MixinBedrockGunModel",
+    "MixinUnloadKey"
+  ],
   "injectors": {
     "defaultRequire": 1
   },

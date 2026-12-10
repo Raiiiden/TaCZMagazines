@@ -20,6 +20,10 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import com.tacz.guns.util.time.GunTime;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Mod.EventBusSubscriber(modid = TaCZMagazines.MODID, value = Dist.CLIENT)
 public class ClientReloadKeyHandler {
@@ -79,7 +83,7 @@ public class ClientReloadKeyHandler {
 
     private static void freezeExtLevel(int level) {
         frozenExtLevel = level;
-        frozenAt = System.currentTimeMillis();
+        frozenAt = GunTime.nowMillis();
         frozenCylinderEmptied = false;
         frozenSawReload = false;
         frozenEndedAt = 0;
@@ -152,7 +156,7 @@ public class ClientReloadKeyHandler {
         IGunOperator gunOp = IGunOperator.fromLivingEntity(player);
         boolean reloading = gunOp != null
                 && gunOp.getSynReloadState().getStateType().isReloading();
-        long now = System.currentTimeMillis();
+        long now = GunTime.nowMillis();
 
         if (reloading) {
             frozenSawReload = true;
@@ -197,7 +201,7 @@ public class ClientReloadKeyHandler {
         if (com.raiiiden.taczmagazines.magazine.MagazineFamilySystem.getFamilyForGun(gunId) == null) return false;
 
         keyDown = true;
-        keyDownAt = System.currentTimeMillis();
+        keyDownAt = GunTime.nowMillis();
         inSelectorMode = false;
         cancelled = false;
         serverBlocked = true;
@@ -294,7 +298,7 @@ public class ClientReloadKeyHandler {
 
         if (cancelled) return;
 
-        long heldMs = System.currentTimeMillis() - keyDownAt;
+        long heldMs = GunTime.nowMillis() - keyDownAt;
         if (heldMs >= HOLD_THRESHOLD_MS) {
             inSelectorMode = true;
             LocalPlayer player = Minecraft.getInstance().player;

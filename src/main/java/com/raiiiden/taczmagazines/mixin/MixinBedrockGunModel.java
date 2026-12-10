@@ -25,7 +25,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Group;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
@@ -36,7 +35,7 @@ import static org.objectweb.asm.Opcodes.GETFIELD;
 
 @OnlyIn(Dist.CLIENT)
 @Mixin(value = BedrockGunModel.class, remap = false)
-public class MixinBedrockGunModel {
+public abstract class MixinBedrockGunModel {
 
     @Shadow
     private int currentExtendMagLevel;
@@ -61,14 +60,11 @@ public class MixinBedrockGunModel {
 
     @Inject(
             method = "render",
-            at = @At(
-                    value = "INVOKE",
-                    target = "Lcom/tacz/guns/client/model/BedrockAnimatedModel;render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/item/ItemDisplayContext;Lnet/minecraft/client/renderer/RenderType;II)V"
-            )
+            at = @At("HEAD")
     )
     private void onBeforeAnimatedRender(PoseStack poseStack, ItemStack gunItem,
-                                        ItemDisplayContext displayContext, RenderType renderType,
-                                        int packedLight, int packedOverlay, CallbackInfo ci) {
+                                          ItemDisplayContext displayContext, RenderType renderType,
+                                          int packedLight, int packedOverlay, CallbackInfo ci) {
 
         // Feature: hide mag bone when no magazine is loaded
         GunMagazineInitializer.ensureMagazineForLoadedGun(gunItem);
@@ -114,8 +110,8 @@ public class MixinBedrockGunModel {
             at = @At("TAIL")
     )
     private void onAfterRender(PoseStack poseStack, ItemStack gunItem,
-                               ItemDisplayContext displayContext, RenderType renderType,
-                               int packedLight, int packedOverlay, CallbackInfo ci) {
+                                ItemDisplayContext displayContext, RenderType renderType,
+                                int packedLight, int packedOverlay, CallbackInfo ci) {
         // Restore mag bone visibility so the next frame starts from the correct state.
         if (magazineNode != null) {
             magazineNode.visible = taczmagazines$savedMagNodeVisible;

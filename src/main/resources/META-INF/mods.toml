@@ -36,6 +36,13 @@ versionRange="${loader_version_range}"
 ordering="NONE"
 side="BOTH"
 
+[[dependencies.${mod_id}]]
+modId="tacz"
+mandatory=true
+versionRange="[1.2.0,)"
+ordering="NONE"
+side="BOTH"
+
 # Minecraft dependency
 [[dependencies.${mod_id}]]
 modId="minecraft"

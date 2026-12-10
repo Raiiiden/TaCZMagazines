@@ -1,0 +1,7 @@
+Java Launcher: /home/tvilliot/.gradle/jdks/eclipse_adoptium-17-amd64-linux.2/bin/java
+Arguments: '--inJar, /home/tvilliot/.gradle/caches/forge_gradle/minecraft_user_repo/net/neoforged/forge/1.20.1-47.1.106/forge-1.20.1-47.1.106-injected.jar, --outJar, /home/tvilliot/.gradle/caches/forge_gradle/minecraft_user_repo/net/neoforged/forge/1.20.1-47.1.106_mapped_official_1.20.1/forge-1.20.1-47.1.106_mapped_official_1.20.1.jar, --logFile, accesstransform.log, --atFile, /mnt/tvilliot/Dev/TaCZMagazines/build/_atJar_4/parent_at.cfg'
+Classpath:
+ - /home/tvilliot/.gradle/caches/forge_gradle/maven_downloader/net/minecraftforge/accesstransformers/8.0.7/accesstransformers-8.0.7-fatjar.jar
+Working directory: /mnt/tvilliot/Dev/TaCZMagazines/build/_atJar_4
+Main class: net.minecraftforge.accesstransformer.TransformerProcessor
+====================================
