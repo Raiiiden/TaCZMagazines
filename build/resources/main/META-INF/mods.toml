@@ -1,34 +1,52 @@
-# This is an example mods.toml file. It contains the data relating to the loading mods.
 modLoader="javafml" #mandatory
+# A version range to match for said mod loader - for regular FML @Mod it will be the Forge version
+loaderVersion="[47,)" #mandatory
+# The license for your mod. This is mandatory metadata and allows for easier comprehension of your redistributive properties.
+# Review your options at https://choosealicense.com/. All rights reserved is the default copyright stance.
 license="ARR"
-
-# A version range to match for said mod loader - for regular FML @Mod it will be the forge version
-loaderVersion="[6,)" #mandatory
-
 # A URL to refer people to when problems occur with this mod
-issueTrackerURL=""
+#issueTrackerURL="https://github.com/Example/Example/issues" #optional
 
 [[mods]] #mandatory
+# The mod ID of the mod
 modId="taczmagazines" #mandatory
-version="0.1.2" #mandatory
-displayName="TaCZ: Blueprints" #mandatory
-updateJSONURL=""
-displayURL="https://www.curseforge.com/minecraft/mc-mods/_curseslug_"
-logoFile=""
-credits=""
-authors="Raiiiden"
-description='''Blueprint/research system for TaCZ'''
+# The version number of the mod
+version="0.3.0-Beta" #mandatory
+# A display name for the mod
+displayName="TaCZ: Magazines" #mandatory
+# A URL to query for updates for this mod. See the JSON update specification:
+# https://docs.minecraftforge.net/en/latest/misc/updatechecker/
+#updateJSONURL="https://change.me.example.invalid/updates.json" #optional
+# A URL for the homepage for this mod, displayed in the mod UI
+displayURL="https://www.curseforge.com/minecraft/mc-mods/taczmagazines" #optional
+# A file name in the root of the mod JAR containing a logo for display
+#logoFile="examplemod.png" #optional
+# A text field displayed in the mod UI
+#credits="" #optional
+# A text field displayed in the mod UI
+authors="Raiiiden" #optional
+# The description text for the mod
+description='''Turns TaCZ into a magazine-type ammo system'''
 
+# Forge dependency
 [[dependencies.taczmagazines]]
 modId="forge"
 mandatory=true
-versionRange="[6,)"
+versionRange="[47,)"
 ordering="NONE"
 side="BOTH"
 
 [[dependencies.taczmagazines]]
+modId="tacz"
+mandatory=true
+versionRange="[1.2.0,)"
+ordering="NONE"
+side="BOTH"
+
+# Minecraft dependency
+[[dependencies.taczmagazines]]
 modId="minecraft"
 mandatory=true
-versionRange="[1.20,)"
+versionRange="[1.20.1]"
 ordering="NONE"
 side="BOTH"

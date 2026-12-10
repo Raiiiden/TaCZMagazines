@@ -1,5 +1,6 @@
 package com.raiiiden.taczmagazines.mixin;
 
+import com.raiiiden.taczmagazines.client.ClientReloadKeyHandler;
 import com.raiiiden.taczmagazines.magazine.SplitReloadGuns;
 import com.tacz.guns.item.ModernKineticGunScriptAPI;
 import net.minecraft.world.item.ItemStack;
@@ -23,6 +24,21 @@ public abstract class MixinModernKineticGunScriptAPI {
     private void taczmagazines$freeInCreative(int neededAmount, CallbackInfoReturnable<Integer> cir) {
         if (itemStack == null || !SplitReloadGuns.managed(itemStack)) return;
         if (isReloadingNeedConsumeAmmo()) return;
+
+        if (isClient() && ClientReloadKeyHandler.isSelectorOpen()) {
+            cir.setReturnValue(0);
+            return;
+        }
+
         cir.setReturnValue(neededAmount);
+    }
+
+    private static boolean isClient() {
+        try {
+            Class.forName("net.minecraft.client.Minecraft");
+            return true;
+        } catch (ClassNotFoundException e) {
+            return false;
+        }
     }
 }

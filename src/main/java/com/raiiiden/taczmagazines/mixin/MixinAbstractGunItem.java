@@ -35,11 +35,20 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(value = AbstractGunItem.class, remap = false)
 public abstract class MixinAbstractGunItem {
 
+    private static boolean isClient() {
+        try {
+            Class.forName("net.minecraft.client.Minecraft");
+            return true;
+        } catch (Throwable e) {
+            return false;
+        }
+    }
+
     // Hides this mod's magazines from TaCZ's round-by-round search so it can't strip clips a round at a time.
     @ModifyVariable(method = "findAndExtractInventoryAmmo", at = @At("HEAD"), argsOnly = true, index = 1)
     private IItemHandler taczmagazines$hideMagazinesFromRoundFeed(IItemHandler inventory,
-                                                                  IItemHandler unused,
-                                                                  ItemStack gun, int needAmmoCount) {
+                                                                   IItemHandler unused,
+                                                                   ItemStack gun, int needAmmoCount) {
         if (inventory instanceof LooseAmmoOnlyInventory) return inventory;
         if (!SplitReloadGuns.isSplitReload(gun)) return inventory;
         if (SplitReloadGuns.enabled() && SplitReloadGuns.isBulkReload(gun)) return inventory;
@@ -48,14 +57,14 @@ public abstract class MixinAbstractGunItem {
 
     @Inject(method = "findAndExtractInventoryAmmo", at = @At("HEAD"), cancellable = true)
     private void onFindAndExtractInventoryAmmo(IItemHandler inventory, ItemStack gun,
-                                               int needAmmoCount,
-                                               CallbackInfoReturnable<Integer> cir) {
+                                                int needAmmoCount,
+                                                CallbackInfoReturnable<Integer> cir) {
         GunMagazineInitializer.ensureMagazineForLoadedGun(gun);
         AbstractGunItem gunItem = (AbstractGunItem) (Object) this;
         CommonGunIndex gunIndex = getManagedGunIndex(gunItem, gun);
         if (gunIndex == null) return;
 
-        if (ClientReloadKeyHandler.isSelectorOpen()) {
+        if (isClient() && ClientReloadKeyHandler.isSelectorOpen()) {
             cir.setReturnValue(0);
             return;
         }
@@ -138,7 +147,7 @@ public abstract class MixinAbstractGunItem {
 
     @Inject(method = "canReload", at = @At("HEAD"), cancellable = true)
     private void onCanReload(LivingEntity shooter, ItemStack gun,
-                             CallbackInfoReturnable<Boolean> cir) {
+                              CallbackInfoReturnable<Boolean> cir) {
         GunMagazineInitializer.ensureMagazineForLoadedGun(gun);
         AbstractGunItem gunItem = (AbstractGunItem) (Object) this;
         CommonGunIndex gunIndex = getManagedGunIndex(gunItem, gun);
@@ -263,7 +272,7 @@ public abstract class MixinAbstractGunItem {
     }
 
     private static void writeGunAmmoToMagazine(ItemStack magazine, int ammo,
-                                               ResourceLocation ammoId) {
+                                                ResourceLocation ammoId) {
         if (!(magazine.getItem() instanceof MagazineItem magItem)) return;
         if (ammo > 0 && !DefaultAssets.EMPTY_AMMO_ID.equals(ammoId)) {
             magItem.setAmmoId(magazine, ammoId);
